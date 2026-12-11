@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042903-E066-KokJacoGeneralJaconianCardinality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer parameter $a$ and every positive integer $n$, determine the number of vertices of maximum total degree in the finite Jaco digraph $J_n(a)$. Write $\\mathcal J(J_n(a))$ for the set of all such vertices.\n\nThe Lean target verifies the following explicit evaluation of the requested cardinality. Define $c(i)$ for positive labels $i$.\n\n$$\n\\alpha=\\frac{\\sqrt{a^2+4}-a}{2},\\qquad\nc(i)=\\left\\lfloor i\\alpha+\\frac{1}{1+\\alpha}\\right\\rfloor,\\qquad\nq=c(c(n)),\\qquad D=n-q.\n$$\n\n$$\n\\left|\\mathcal J(J_n(a))\\right|\n= 1+\\min\\{n,\\,a q+c(q)\\}-\\max\\left\\{1,\\,\\left\\lceil\\frac{D}{a}\\right\\rceil\\right\\}.\n$$",
+          "title": "Counting maximum-degree vertices in finite Jaco graphs",
+          "value": "The formula gives the number of tied maximum-degree vertices from the parameter and order, using square root and integer rounding."
+        },
+        "zh": {
+          "statement": "对每个正整数参数 $a$ 和每个正整数 $n$，求有限 Jaco 有向图 $J_n(a)$ 中总度数达到最大值的顶点数。用 $\\mathcal J(J_n(a))$ 表示所有这类顶点构成的集合。\n\nLean 目标验证下列通用计数公式，其中 $c(i)$ 定义在正整数编号 $i$ 上。\n\n$$\n\\alpha=\\frac{\\sqrt{a^2+4}-a}{2},\\qquad\nc(i)=\\left\\lfloor i\\alpha+\\frac{1}{1+\\alpha}\\right\\rfloor,\\qquad\nq=c(c(n)),\\qquad D=n-q.\n$$\n\n$$\n\\left|\\mathcal J(J_n(a))\\right|\n= 1+\\min\\{n,\\,a q+c(q)\\}-\\max\\left\\{1,\\,\\left\\lceil\\frac{D}{a}\\right\\rceil\\right\\}.\n$$",
+          "title": "有限 Jaco 图中最大度数顶点的计数",
+          "value": "公式从参数和顶点数出发，通过开平方及取整，算出并列达到最大总度数的顶点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok",
+          "Paul Fisher",
+          "Bettina Wilkens",
+          "Mokhwetha Mabula",
+          "Vivian Mukungunugwa"
+        ],
+        "locator": "Third open problem at the end of Section Four, on printed page twelve and page twelve of the PDF. The graph and degree definitions are on printed pages two and six.",
+        "path": "README.md",
+        "prior_credit": "The five authors posed the general counting question. Trureturing proved a formula for the parameter-one case. The general formula in this registration was derived independently from the original arc rule.",
+        "revision": "6791f1992b0ba91c41ef0c773676871124e1883e",
+        "sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367"
+      },
+      "state": "preparing",
+      "target_digest": "ec85fd27d896798b29169625d52d1225765d7b3dc87f545ab533c0bc16b5de9f"
+    }
+  }
 }
