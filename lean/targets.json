@@ -24,6 +24,30 @@
           "value": "公式从参数和顶点数出发，通过开平方及取整，算出并列达到最大总度数的顶点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton has one maximizing vertex. Every vertex maximizes in the complete-graph range through the parameter plus one. The linear graph of order four retains both tied maximizers.",
+        "correspondence": {
+          "conclusion": "The conclusion is the equality of the number of maximizing vertices and the explicit expression from the root, floors, ceiling and interval bounds.",
+          "correspondence": "The recursive endpoint table defines the forward arcs. The degree combines the two finite arc counts, the supremum gives the maximum, and the final filter counts all ties. The candidate expression translates literally into the arithmetic definitions.",
+          "definitions": "Definitions 1.1 and 2.1 give the increasing arc rule and its finite induced restriction. Definition 2.2 defines the set of all vertices attaining maximum degree.",
+          "hypotheses": "Only positivity of the natural parameter and natural order is required, consistent with positive indexing and the family in Definition 2.1.",
+          "reviewer": "site-review-6enisTqRTfYj5JIVDf5Int9XZyoEW29xsQk5QtS5PWI",
+          "scope": "This is the third independent item. The first item asks for parameter-one edge counts, and the second asks about a shortest-path equivalence. The cited upstream cardinality theorem is partial and confined to parameter one.",
+          "source_statement": "The third bracketed open problem at the end of Section Four on page twelve asks for the cardinality of the Jaconian set in general. The registration supplies an explicit candidate evaluation of that number."
+        },
+        "dependencies": "Mathlib supplies natural recursion, finite sets, arrays, real square root and integer floor. No upstream theorem is imported into the target. The fixed linear-case theorem is contextual partial evidence.",
+        "domains": "Both inputs are positive naturals, graph labels range from one through the order, and the quadratic root and affine floor argument are computed over the reals. The count and interval bounds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c2d8ab6d316e88ffa3a6b8b66fda67a57541061eb23b4e3eb3a3b176915e9bfa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "374e1e8016ebac767cb7d813801d0ab8b6171b1378feca85f3b1c7deeb769a00"
+        },
+        "nonvacuity": "The label interval is nonempty for positive order. The written derivation identifies a label attaining the candidate maximum, ensuring that the maximizing interval is nonempty and natural cardinal subtraction is exact.",
+        "preparer": "site-publication-6791f1992b0ba91c41ef0c773676871124e1883e",
+        "reviewer": "site-review-6enisTqRTfYj5JIVDf5Int9XZyoEW29xsQk5QtS5PWI",
+        "source_sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367",
+        "target_digest": "ec85fd27d896798b29169625d52d1225765d7b3dc87f545ab533c0bc16b5de9f"
+      },
       "source": {
         "authors": [
           "Johan Kok",
@@ -38,7 +62,7 @@
         "revision": "6791f1992b0ba91c41ef0c773676871124e1883e",
         "sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec85fd27d896798b29169625d52d1225765d7b3dc87f545ab533c0bc16b5de9f"
     }
   }
