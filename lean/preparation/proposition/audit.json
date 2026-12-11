@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameter one and singleton order one are included. The paper uses positive labels and parameters, excluding zero.",
+      "clause": "positive-parameters",
+      "conclusion": "The consequent states the prescribed evaluation of the cardinality of the maximum total degree vertex set for each admissible pair.",
+      "definitions": "The parameter scales the infinite arc rule of Definition 1.1 and the order sets the finite truncation in Definition 2.1.",
+      "dependencies": "Natural number binders and comparisons use Mathlib. All graph objects are defined in the target from its endpoint and degree constructions.",
+      "hypotheses": "Both strict positivity conditions are explicit Lean implications, agreeing with the paper’s convention of positive integer parameters and labels.",
+      "nonvacuity": "For any positive parameter the graph with one vertex is defined, and every positive order admits the increasing endpoint recursion.",
+      "quantifiers": "The two independent universal natural number binders range over every parameter and order, subject only to their positivity hypotheses.",
+      "scope_and_credit": "The five authors ask for the general cardinality in the third item on page twelve. This target retains their full parameter and order range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At label one the earlier-label interval is empty, so the endpoint equals the parameter plus one. The dummy zero index is excluded from the counts.",
+      "clause": "recursive-arc-rule",
+      "conclusion": "The appended endpoint equals the parameter plus one times the current label minus its incoming arc count. Inclusive endpoint tests encode exactly the arc rule.",
+      "definitions": "The table starts with a dummy entry at zero. At step i it counts earlier indices whose own stored endpoints reach i and appends the specified endpoint.",
+      "dependencies": "Definition 1.1 on page two specifies the forward arc rule. Natural recursion, filtered finite intervals and arrays implement it using earlier entries.",
+      "hypotheses": "Every incoming arc has an earlier tail. At recursion step i the table has length i, so every index in the incoming count is in bounds.",
+      "nonvacuity": "The bounded recursion is defined for every natural length. The incoming count is at most the current label minus one, so natural subtraction is exact.",
+      "quantifiers": "The tail is any positive label and the head is any strictly greater positive label satisfying the endpoint bound, with finite restriction handled subsequently.",
+      "scope_and_credit": "The arc construction is the original authors’ Definition 1.1. The array representation is a formal encoding of that same graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one both filtered sets are empty. At the first label the incoming count is zero, and at the last label the outgoing count is zero.",
+      "clause": "finite-induced-graph-and-degree",
+      "conclusion": "The sum of the two filtered counts is finite total degree, which equals ordinary degree in the underlying simple graph since arcs always go forward.",
+      "definitions": "The first filtered cardinality counts incoming arcs from smaller labels reaching the vertex. The second counts outgoing arcs to larger labels within its endpoint.",
+      "dependencies": "Definition 2.1 on page six specifies finite truncation. Definition 1.1 supplies the arc rule and the two cardinalities use it with the finite bounds.",
+      "hypotheses": "Both arc endpoints belong to the finite interval. The earlier incoming arcs only depend on positive preceding labels within that interval.",
+      "nonvacuity": "Positive order makes the interval nonempty. Used table indices all belong to the computed range from one through the order.",
+      "quantifiers": "For each admissible parameter and order the finite labels are exactly the positive integers at most the order. Degrees are evaluated on every such label.",
+      "scope_and_credit": "The target preserves the finite graph and its degree as required by the authors’ Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton graph has degree zero and one maximizer. The linear graph of order four has degrees one, two, two, one and two maximizers.",
+      "clause": "all-jaconian-vertices",
+      "conclusion": "The left side of the equality counts all labels that attain the maximum total degree, exactly the requested Jaconian set cardinality.",
+      "definitions": "The supremum of natural-valued degrees over the nonempty finite set is the maximum. The final filter retains precisely the labels attaining it.",
+      "dependencies": "Definition 2.2 on page six specifies all maximizers. Definition 2.3 introduces the least-indexed member and does not restrict the set.",
+      "hypotheses": "The degree function is the sum of finite incoming and outgoing counts. The nonempty finite interval follows from positive order.",
+      "nonvacuity": "A finite nonempty set of natural degrees attains its supremum. At least one label survives the equality filter for every admissible order.",
+      "quantifiers": "For each positive order every vertex label participates in the maximum, and any number of vertices may tie for it.",
+      "scope_and_credit": "The third question on page twelve concerns all Jaconian vertices, including ties across the degree breakpoint where Lemma 2.2 can misidentify the prime member.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the auxiliary at one is one, the nested value is one and the difference is zero. Parameter one gives the inverse golden ratio.",
+      "clause": "explicit-auxiliary-values",
+      "conclusion": "The Lean root, floor function, nested application and difference encode the four quantities of the first displayed formula. Lower-case d corresponds to capital D.",
+      "definitions": "The exact real root is positive and below one. The integer floor applies to the whole affine expression and its nonnegative value is converted to a natural.",
+      "dependencies": "Definition 1.2 gives the recursive threshold. The reviewed written derivation establishes the floor threshold and agreement with the endpoint recursion using the quadratic identity.",
+      "hypotheses": "Positive integer parameter ensures a positive denominator and an irrational quadratic root. The auxiliary maps positive labels to positive labels no larger than themselves.",
+      "nonvacuity": "For positive order the nested value is at least one and at most the order. The natural conversion of the floor and subtraction therefore preserve the stated values.",
+      "quantifiers": "The two positive natural inputs determine the real quadratic root. The auxiliary function is applied at the order, its image, and the resulting nested image.",
+      "scope_and_credit": "The original paper supplies the threshold recurrence and poses the count. The explicit general evaluation comes from the implementation source audit. The fixed upstream result covers the linear case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one both bounds are one. In the complete-graph range through parameter plus one every vertex is included, consistent with Lemma 2.1.",
+      "clause": "cardinality-equality",
+      "conclusion": "The target states the displayed cardinality equality. The inclusive integer interval has size one plus its upper endpoint minus its lower endpoint.",
+      "definitions": "For a positive divisor the natural quotient of the degree value plus the parameter minus one by the parameter represents its ceiling quotient. The lower and upper values match the maximum and minimum bounds.",
+      "dependencies": "The reviewed derivation uses the floor threshold, endpoint recurrence, finite degree identity and maximizer interval. A full formal proof of these identities is still required.",
+      "hypotheses": "The order and parameter are positive, the nested auxiliary value lies between one and the order, and the reviewed interval argument ensures the lower label is at most the upper label.",
+      "nonvacuity": "The label given by the auxiliary at the order attains the degree value D in the written derivation. It belongs to the maximizer interval and ensures its cardinality is positive.",
+      "quantifiers": "The equality is required at every positive parameter and positive order, without a restriction to linear graphs or any fixed multiplicity.",
+      "scope_and_credit": "The equality is an explicit evaluation of the third original question. The fixed JacoMaximumSet.result theorem covers parameter one and cannot discharge the entire general equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "374e1e8016ebac767cb7d813801d0ab8b6171b1378feca85f3b1c7deeb769a00",
+  "repository": "lean4human/L4H-20261211-042903-E066-KokJacoGeneralJaconianCardinality",
+  "reviewer_operation": "site-review-6enisTqRTfYj5JIVDf5Int9XZyoEW29xsQk5QtS5PWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed April 7, 2014 version of Characteristics of the Jaco Graph by Kok, Fisher, Wilkens, Mabula and Mukungunugwa. Definitions 1.1 and 2.1 specify the positive-label arc rule and finite induced graph. Definition 2.2 includes all maximum-degree vertices. The third open problem on page twelve requests the general cardinality, so the explicit evaluation in the frozen manuscript covers the entire requested count. Each definition, the two independent positive inputs, total degree, the all-maximizers filter, the four auxiliary values and the final equality is anchored in the exact frozen files. The adjacent edge-number and shortest-path questions have different conclusions. The complete-graph result and the fixed parameter-one Lean result cover restricted cases. I checked the written derivation in the implementation source audit against the endpoint threshold, degree expression and nonempty maximizer interval. The general formula still requires formal proof and target elaboration by the service.",
+  "source_digest": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367",
+  "target_id": "proposition"
+}

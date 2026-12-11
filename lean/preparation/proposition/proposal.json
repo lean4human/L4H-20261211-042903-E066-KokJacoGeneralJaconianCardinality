@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer parameter $a$ and every positive integer $n$, determine the number of vertices of maximum total degree in the finite Jaco digraph $J_n(a)$.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ a n : ℕ, 0 < a → 0 < n →\n    let endpointTable : ℕ → Array ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The infinite Jaco digraph has vertices $v_1,v_2,\\ldots$. It has an arc $v_i\\to v_j$ exactly when $i<j\\le (a+1)i-d^-(v_i)$, where $d^-(v_i)$ counts the arcs into $v_i$. All incoming arcs have smaller tail labels, so the rule determines the arcs in increasing order of the tail label.",
+      "id": "recursive-arc-rule",
+      "lean_fragment": "let endpointTable : ℕ → Array ℕ :=\n      Nat.rec (motive := fun _ => Array ℕ) (List.toArray [0])\n        (fun m table =>\n          let i := m + 1\n          let indegree := ((Finset.Ico 1 i).filter fun j => i ≤ table[j]!).card\n          table.push ((a + 1) * i - indegree))\n    let table := endpointTable n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite graph $J_n(a)$ is the induced directed subgraph on $v_1,\\ldots,v_n$. Total degree is the sum of indegree and outdegree within that finite graph.",
+      "id": "finite-induced-graph-and-degree",
+      "lean_fragment": "let labels := Finset.Icc 1 n\n    let degree := fun i : ℕ =>\n      ((labels.filter fun j => j < i ∧ i ≤ table[j]!).card) +\n        ((labels.filter fun j => i < j ∧ j ≤ table[i]!).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer parameter $a$ and every positive integer $n$, determine the number of vertices of maximum total degree in the finite Jaco digraph $J_n(a)$. Write $\\mathcal J(J_n(a))$ for the set of all such vertices.",
+      "id": "all-jaconian-vertices",
+      "lean_fragment": "let maximumDegree := labels.sup degree\n    let parameter : ℝ := a\n    let alpha := (Real.sqrt (parameter ^ 2 + 4) - parameter) / 2\n    let c := fun i : ℕ => (⌊(i : ℝ) * alpha + 1 / (1 + alpha)⌋ : ℤ).toNat\n    let q := c (c n)\n    let d := n - q\n    let lower := max 1 ((d + (a - 1)) / a)\n    let upper := min n (a * q + c q)\n    (labels.filter fun i => degree i = maximumDegree).card = upper + 1 - lower",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\alpha=\\frac{\\sqrt{a^2+4}-a}{2},\\qquad\nc(i)=\\left\\lfloor i\\alpha+\\frac{1}{1+\\alpha}\\right\\rfloor,\\qquad\nq=c(c(n)),\\qquad D=n-q.\n$$",
+      "id": "explicit-auxiliary-values",
+      "lean_fragment": "let parameter : ℝ := a\n    let alpha := (Real.sqrt (parameter ^ 2 + 4) - parameter) / 2\n    let c := fun i : ℕ => (⌊(i : ℝ) * alpha + 1 / (1 + alpha)⌋ : ℤ).toNat\n    let q := c (c n)\n    let d := n - q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|\\mathcal J(J_n(a))\\right|\n= 1+\\min\\{n,\\,a q+c(q)\\}-\\max\\left\\{1,\\,\\left\\lceil\\frac{D}{a}\\right\\rceil\\right\\}.\n$$",
+      "id": "cardinality-equality",
+      "lean_fragment": "let lower := max 1 ((d + (a - 1)) / a)\n    let upper := min n (a * q + c q)\n    (labels.filter fun i => degree i = maximumDegree).card = upper + 1 - lower",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6791f1992b0ba91c41ef0c773676871124e1883e",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives an explicit count using a quadratic root, a floor function applied twice, and the inclusive bounds of the interval of maximizing labels. The graph is defined independently by its recursive arc rule.",
+      "credit": "Johan Kok, Paul Fisher, Bettina Wilkens, Mokhwetha Mabula, and Vivian Mukungunugwa posed the general question in their April 2014 preprint. Trureturing established the parameter-one case. The general formula was derived in the implementation source audit and awaits a complete formal proof.",
+      "motivation": "The original question asks for the number of vertices that tie for maximum total degree at every positive parameter and graph order. A general count reveals how the multiplicity depends on both inputs.",
+      "statement": "For every positive integer parameter $a$ and every positive integer $n$, determine the number of vertices of maximum total degree in the finite Jaco digraph $J_n(a)$. Write $\\mathcal J(J_n(a))$ for the set of all such vertices.\n\nThe Lean target verifies the following explicit evaluation of the requested cardinality. Define $c(i)$ for positive labels $i$.\n\n$$\n\\alpha=\\frac{\\sqrt{a^2+4}-a}{2},\\qquad\nc(i)=\\left\\lfloor i\\alpha+\\frac{1}{1+\\alpha}\\right\\rfloor,\\qquad\nq=c(c(n)),\\qquad D=n-q.\n$$\n\n$$\n\\left|\\mathcal J(J_n(a))\\right|\n= 1+\\min\\{n,\\,a q+c(q)\\}-\\max\\left\\{1,\\,\\left\\lceil\\frac{D}{a}\\right\\rceil\\right\\}.\n$$",
+      "title": "Counting maximum-degree vertices in finite Jaco graphs"
+    },
+    "zh": {
+      "contribution": "登记命题通过二次根式、连续两次应用向下取整函数以及最大度数顶点编号区间的两端给出明确计数。图本身由原始递推连弧规则独立定义。",
+      "credit": "Johan Kok、Paul Fisher、Bettina Wilkens、Mokhwetha Mabula 和 Vivian Mukungunugwa 在二零一四年四月的预印本中提出通用问题。Trureturing 已证明参数为一的情形。一般公式由本次实现交接的来源核对稿独立推导，尚待完整形式化证明。",
+      "motivation": "原文要求对任意正整数参数和任意正整数顶点数，确定有限图中总度数并列达到最大值的顶点数。通用计数揭示重数对两个输入的依赖。",
+      "statement": "对每个正整数参数 $a$ 和每个正整数 $n$，求有限 Jaco 有向图 $J_n(a)$ 中总度数达到最大值的顶点数。用 $\\mathcal J(J_n(a))$ 表示所有这类顶点构成的集合。\n\nLean 目标验证下列通用计数公式，其中 $c(i)$ 定义在正整数编号 $i$ 上。\n\n$$\n\\alpha=\\frac{\\sqrt{a^2+4}-a}{2},\\qquad\nc(i)=\\left\\lfloor i\\alpha+\\frac{1}{1+\\alpha}\\right\\rfloor,\\qquad\nq=c(c(n)),\\qquad D=n-q.\n$$\n\n$$\n\\left|\\mathcal J(J_n(a))\\right|\n= 1+\\min\\{n,\\,a q+c(q)\\}-\\max\\left\\{1,\\,\\left\\lceil\\frac{D}{a}\\right\\rceil\\right\\}.\n$$",
+      "title": "有限 Jaco 图中最大度数顶点的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042903-E066-KokJacoGeneralJaconianCardinality",
+  "review_scope": {
+    "boundary_cases": "The singleton has one maximizing vertex. Every vertex maximizes in the complete-graph range through the parameter plus one. The linear graph of order four retains both tied maximizers.",
+    "correspondence": {
+      "conclusion": "The conclusion is the equality of the number of maximizing vertices and the explicit expression from the root, floors, ceiling and interval bounds.",
+      "correspondence": "The recursive endpoint table defines the forward arcs. The degree combines the two finite arc counts, the supremum gives the maximum, and the final filter counts all ties. The candidate expression translates literally into the arithmetic definitions.",
+      "definitions": "Definitions 1.1 and 2.1 give the increasing arc rule and its finite induced restriction. Definition 2.2 defines the set of all vertices attaining maximum degree.",
+      "hypotheses": "Only positivity of the natural parameter and natural order is required, consistent with positive indexing and the family in Definition 2.1.",
+      "reviewer": "site-review-6enisTqRTfYj5JIVDf5Int9XZyoEW29xsQk5QtS5PWI",
+      "scope": "This is the third independent item. The first item asks for parameter-one edge counts, and the second asks about a shortest-path equivalence. The cited upstream cardinality theorem is partial and confined to parameter one.",
+      "source_statement": "The third bracketed open problem at the end of Section Four on page twelve asks for the cardinality of the Jaconian set in general. The registration supplies an explicit candidate evaluation of that number."
+    },
+    "dependencies": "Mathlib supplies natural recursion, finite sets, arrays, real square root and integer floor. No upstream theorem is imported into the target. The fixed linear-case theorem is contextual partial evidence.",
+    "domains": "Both inputs are positive naturals, graph labels range from one through the order, and the quadratic root and affine floor argument are computed over the reals. The count and interval bounds are natural numbers.",
+    "nonvacuity": "The label interval is nonempty for positive order. The written derivation identifies a label attaining the candidate maximum, ensuring that the maximizing interval is nonempty and natural cardinal subtraction is exact.",
+    "preparer": "site-publication-6791f1992b0ba91c41ef0c773676871124e1883e",
+    "reviewer": "site-review-6enisTqRTfYj5JIVDf5Int9XZyoEW29xsQk5QtS5PWI",
+    "source_sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367",
+    "target_digest": "ec85fd27d896798b29169625d52d1225765d7b3dc87f545ab533c0bc16b5de9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok",
+      "Paul Fisher",
+      "Bettina Wilkens",
+      "Mokhwetha Mabula",
+      "Vivian Mukungunugwa"
+    ],
+    "locator": "Third open problem at the end of Section Four, on printed page twelve and page twelve of the PDF. The graph and degree definitions are on printed pages two and six.",
+    "path": "README.md",
+    "prior_credit": "The five authors posed the general counting question. Trureturing proved a formula for the parameter-one case. The general formula in this registration was derived independently from the original arc rule.",
+    "revision": "6791f1992b0ba91c41ef0c773676871124e1883e",
+    "sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367"
+  },
+  "source_digest": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367",
+  "sources": {
+    "README.md": {
+      "sha256": "5fd62a9ae72e2be54c3c67adcaeed2d367758fd75238b9047f307c28e6080367"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a n : ℕ, 0 < a → 0 < n →\n    let endpointTable : ℕ → Array ℕ :=\n      Nat.rec (motive := fun _ => Array ℕ) (List.toArray [0])\n        (fun m table =>\n          let i := m + 1\n          let indegree := ((Finset.Ico 1 i).filter fun j => i ≤ table[j]!).card\n          table.push ((a + 1) * i - indegree))\n    let table := endpointTable n\n    let labels := Finset.Icc 1 n\n    let degree := fun i : ℕ =>\n      ((labels.filter fun j => j < i ∧ i ≤ table[j]!).card) +\n        ((labels.filter fun j => i < j ∧ j ≤ table[i]!).card)\n    let maximumDegree := labels.sup degree\n    let parameter : ℝ := a\n    let alpha := (Real.sqrt (parameter ^ 2 + 4) - parameter) / 2\n    let c := fun i : ℕ => (⌊(i : ℝ) * alpha + 1 / (1 + alpha)⌋ : ℤ).toNat\n    let q := c (c n)\n    let d := n - q\n    let lower := max 1 ((d + (a - 1)) / a)\n    let upper := min n (a * q + c q)\n    (labels.filter fun i => degree i = maximumDegree).card = upper + 1 - lower\n",
+    "state": "preparing",
+    "target_digest": "ec85fd27d896798b29169625d52d1225765d7b3dc87f545ab533c0bc16b5de9f"
+  },
+  "target_id": "proposition"
+}
